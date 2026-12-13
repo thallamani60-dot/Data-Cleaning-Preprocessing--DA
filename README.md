@@ -29,5 +29,4 @@ Medical Appointment No-Show dataset. The workflow uses the 14 original dataset c
 ## Data-quality note
 A negative age is not a valid age. The script changes negative age values to missing rather than guessing a replacement. Review the affected record and document any decision to impute or exclude it.
 
-## Submission reminder
-Add screenshots of your own process and confirm all outputs before submitting to GitHub. Do not publish raw patient identifiers unless the dataset licence and your submission rules permit it.
+
