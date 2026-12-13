@@ -30,263 +30,152 @@ Medical Appointment No-Show dataset. The workflow uses the 14 original dataset c
 A negative age is not a valid age. The script changes negative age values to missing rather than guessing a replacement. Review the affected record and document any decision to impute or exclude it.
 
 
-Q1. What are missing values and how do you handle them?
-Answer:
+Q1. What are missing values in a dataset, and how do you handle them?
+Interview-ready answer:
 
-Missing values are data fields where no value is available in a dataset. They may appear as blank cells, NULL values or NaN values.
+"Missing values are empty or unavailable values in a dataset. They can occur due to data entry errors, incomplete information or data collection problems.
 
-How do we handle missing values?
+First, I identify missing values using Excel's COUNTBLANK() formula or Pandas' isnull().sum() function. Then I decide how to handle them based on the data. I can remove records using dropna() or replace missing values using fillna() with an appropriate value, such as the mean, median or mode.
+
+In my Medical Appointment No-Show project, I used Excel to check missing values across the dataset before performing data cleaning."
+
+Important points to remember:
 1. Identify missing values.
-2. Calculate how many missing values exist.
-3. Understand why the values are missing.
-4. Decide whether to remove or replace them.
-5. Verify the dataset after handling them.
-Example from my project:
+2. Analyze why they are missing.
+3. Remove or replace them appropriately.
+4. Verify the cleaned dataset.
+Interview tip
+ Don't say you always delete missing values. Explain that the treatment depends on the dataset and column.
 
-I checked missing values in Excel using the COUNTBLANK() formula.
-=COUNTBLANK(A2:A110528)
+Q2. How do you treat duplicate records in a dataset?
+Interview-ready answer:
 
+"Duplicate records are rows that contain repeated information in a dataset. They can affect analysis by counting the same record more than once.
 
-In Python:
-import pandas as pddf = pd.read_csv("Medical_Appointment_Cleaned.csv")print(df.isnull().sum())
+First, I identify duplicate records using Excel's Remove Duplicates feature or Pandas' duplicated() function. Then I check whether the records are exact duplicates or legitimate repeated entries. If they are unnecessary duplicates, I remove them using drop_duplicates().
 
+In my Medical Appointment No-Show project, I used Excel's Data → Remove Duplicates option and selected all 14 columns. Excel reported that no duplicate records were found."
+python code :
+Check duplicates
+print(df.duplicated().sum())
 
+Remove duplicates
+df.drop_duplicates(inplace=True)
 
-To remove missing values:
-df.dropna(inplace=True)
-
-
-
-To fill missing values:
-df["age"] = df["age"].fillna(df["age"].median())
-
-
-
-Remember: Missing values are empty or unavailable data. We identify them and decide whether to remove or replace them based on the situation.
-
-Q2. How do you treat duplicate records?
-Answer:
-
-Duplicate records are rows that appear more than once in a dataset.
-
-They can affect analysis because the same information may be counted multiple times.
-
-How do we handle duplicates?
-1. Identify duplicate records.
-2. Check whether they are exact duplicates or legitimate repeated transactions.
-3. Remove unnecessary duplicates.
-4. Verify the dataset again.
-Example from my project:
-
-I used Excel's Data → Remove Duplicates feature and selected all 14 columns.
-
-Excel reported that no duplicate values were found.
-
-In Python:
-# Check duplicate recordsprint(df.duplicated().sum())# Remove duplicate recordsdf.drop_duplicates(inplace=True)# Verifyprint(df.duplicated().sum())
-
-
-
-Remember: Identify duplicates → Remove unnecessary duplicates → Verify.
+ Verify again
+print(df.duplicated().sum())
 
 Q3. What is the difference between dropna() and fillna() in Pandas?
-Answer:
+Interview-ready answer:
 
-Both functions are used to handle missing values, but they work differently.
-dropna()	fillna()
-Removes missing values	Replaces missing values
-Can remove rows or columns	Keeps the rows and fills empty cells
-May reduce dataset size	Usually preserves dataset size
-Used when missing records are unnecessary	Used when a reasonable replacement is available
+"dropna() and fillna() are Pandas functions used to handle missing values.
+- dropna() removes rows or columns containing missing values.
+- fillna() replaces missing values with a suitable value, such as mean, median, mode or a fixed value.
+For example, if a dataset has missing age values, I can use dropna() to remove those records or fillna() to replace missing ages with the median.
 
-Example:
+The choice depends on the amount of missing data and the importance of the column."
 
-Using dropna():
-df.dropna(inplace=True)
-
-
-
-Using fillna():
-df["age"] = df["age"].fillna(df["age"].median())
-
-
-
-Simple example:
-
-Original data:
-Name	Age
-Ravi	22
-Kumar	NaN
-Ramesh	25
-
-After dropna():
-Name	Age
-Ravi	22
-Ramesh	25
-
-After fillna(24):
-Name	Age
-Ravi	22
-Kumar	24
-Ramesh	25
-
-Remember:
-- dropna() = Remove missing values.
-- fillna() = Fill missing values.
+Python example:
+ Remove missing valuesdf.dropna()# Fill missing ages with mediandf["age"] = df["age"].fillna(df["age"].median())
 
 Q4. What is outlier treatment and why is it important?
-Answer:
+Interview-ready answer:
 
-An outlier is a data value that is unusually high or low compared with other values in a dataset.
+"An outlier is a value that is unusually high or low compared to other values in a dataset.
 
-Outliers can affect statistical calculations and produce misleading analysis.
+Outlier treatment is the process of identifying and handling these unusual values. It is important because outliers can affect statistical calculations and lead to incorrect analysis.
 
-Example:
+We can identify outliers using methods such as IQR, Z-score and box plots. After identifying them, we investigate whether they are genuine values or data entry errors. Depending on the situation, we can correct, remove, retain or transform them.
 
-Suppose patient ages are:
-
-20, 25, 30, 35, 40, 150
-
-Here, 150 is an unusual age and should be investigated.
-
-Common methods to identify outliers:
-1. IQR (Interquartile Range).
-2. Z-score.
-3. Box plot.
-4. Domain-based validation.
-IQR formula:
-\[
-IQR = Q3-Q1
-\]
-
-Lower limit:
-\[
-Q1-1.5(IQR)
-\]
-
-Upper limit:
-\[
-Q3+1.5(IQR)
-\]
+In my Medical Appointment No-Show project, I identified an invalid age value of -1 and converted it into a missing value instead of assuming a replacement age."
 
 Python example:
-Q1 = df["age"].quantile(0.25)Q3 = df["age"].quantile(0.75)IQR = Q3 - Q1lower = Q1 - 1.5 * IQRupper = Q3 + 1.5 * IQRoutliers = df[    (df["age"] < lower) |    (df["age"] > upper)]print(outliers)
-
-
-
-Connection to my project:
-
-I identified an invalid age value of -1. Since a negative patient age is not valid, I converted it to a missing value rather than inventing a replacement.
-
-Remember: Outlier treatment means identifying unusual values and deciding whether to correct, remove, retain or transform them.
+Q1 = df["age"].quantile(0.25)
+Q3 = df["age"].quantile(0.75)
+IQR = Q3 - Q1
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+print(df[(df["age"] < lower) | (df["age"] > upper)])
 
 Q5. Explain the process of standardizing data.
-Answer:
+Interview-ready answer:
 
-Data standardization means making data consistent in format, spelling, capitalization and representation.
+"Data standardization is the process of making data consistent in terms of spelling, capitalization, naming conventions and formats.
 
-It helps avoid problems during analysis.
+First, I identify inconsistent values. Then I correct spelling mistakes, remove unnecessary spaces, standardize text formats and make column names consistent.
 
-Example:
+For example, values like Male, male and MALE can be standardized into Male.
 
-Suppose Gender contains:
-Male
-male
-MALE
-Female
-female
-FEMALE
+In my Medical Appointment No-Show project, I standardized column names, corrected the spelling of Hipertension to hypertension, and checked neighbourhood names for consistency."
 
-
-We can standardize the values to:
-Male
-Female
-
-
-Python:
-df["gender"] = df["gender"].str.strip().str.title()
-
-
-
-Other examples:
-# Remove unwanted spacesdf["neighbourhood"] = df["neighbourhood"].str.strip()# Convert text to lowercasedf["gender"] = df["gender"].str.lower()# Standardize column namesdf.columns = df.columns.str.lower()
-
-
-
-Connection to my project:
-
-I standardized column names, corrected Hipertension to hypertension, and checked neighbourhood names for consistency.
-
-Remember: Standardization means making similar data look and behave consistently.
+Python example:
+ Remove extra spaces
+df["gender"] = df["gender"].str.strip()
+Standardize capitalization
+df["gender"] = df["gender"].str.title()
+Standardize column names
+df.columns = df.columns.str.lower()
 
 Q6. How do you handle inconsistent data formats, such as date and time?
-Answer:
+Interview-ready answer:
 
-Inconsistent data formats occur when the same type of information is represented differently.
+"Inconsistent data formats occur when the same type of information is stored in different formats.
 
-For example:
-29-04-2016
-2016/04/29
-2016-04-29
+First, I identify the columns with inconsistent formats. Then I convert them into a standard format and check whether the converted values are valid.
 
+For example, dates may be stored as 29-04-2016, 2016/04/29 or 2016-04-29. We can convert them into one standard date format using Pandas to_datetime().
 
-All three represent the same date but use different formats.
+In my Medical Appointment No-Show project, I worked with the ScheduledDay and AppointmentDay columns and used Excel and Python Pandas to convert date values into a consistent format."
 
-How do we handle them?
-1. Identify the date columns.
-2. Check their existing formats.
-3. Convert them into a standard date format.
-4. Check for invalid date values.
-5. Verify the conversion.
-Example from my project:
-
-The dataset contained ScheduledDay and AppointmentDay columns.
-
-In Excel, I used:
-=DATEVALUE(LEFT(D2,10))
-
-
-In Python:
-df["scheduled_day"] = pd.to_datetime(    df["scheduled_day"],    errors="coerce",    utc=True)df["appointment_day"] = pd.to_datetime(    df["appointment_day"],    errors="coerce",    utc=True)
-
-
-
-Remember: Identify the format → Convert into a standard format → Validate the result.
+Python example:
+df["scheduled_day"] = pd.to_datetime(    df["scheduled_day"],    errors="coerce")
+df["appointment_day"] = pd.to_datetime(    df["appointment_day"],    errors="coerce")
 
 Q7. What are common data cleaning challenges?
-Answer:
+Interview-ready answer:
 
-Common data cleaning challenges include:
-Challenge	Explanation
-Missing values	Empty or unavailable data
-Duplicate records	Repeated rows
-Inconsistent formats	Different date or text formats
-Outliers	Unusually high or low values
-Incorrect data types	Numbers stored as text
-Inconsistent spelling	Different spellings of the same category
-Invalid values	Values that violate real-world rules
+"Common data cleaning challenges include missing values, duplicate records, inconsistent data formats, outliers, incorrect data types, spelling mistakes and invalid values.
 
-Example from my project:
+These problems can affect data accuracy and produce incorrect analysis.
 
-I worked with a medical appointment dataset containing patient details, appointment dates, ages and other categories.
+To handle them, I use Excel and Python Pandas to identify errors, clean the data, standardize formats and validate the results.
 
-I checked missing values, duplicate records, column names, date formats and invalid age values.
+In my Medical Appointment No-Show project, I checked missing values, duplicate records, column names, date formats and invalid age values."
 
-Remember: The main challenges are missing, duplicate, inconsistent, incorrect and invalid data.
+Common challenges to remember:
+1. Missing values
+2. Duplicate records
+3. Inconsistent formats
+4. Outliers
+5. Incorrect data types
+6. Spelling mistakes
+7. Invalid values
+Remember: Missing, Duplicate, Inconsistent, Incorrect and Invalid data.
+
 
 Q8. How can you check data quality?
-Answer:
+Interview-ready answer:
 
-Data quality means checking whether the dataset is accurate, complete, consistent, valid and reliable for analysis.
+"Data quality means checking whether the dataset is accurate, complete, consistent, valid and reliable.
 
-Important data quality checks:
-1. Completeness – Check missing values.
-2. Uniqueness – Check duplicate records.
-3. Validity – Check whether values are valid.
-4. Consistency – Check whether formats and categories are consistent.
-5. Accuracy – Check whether values correctly represent the real-world information.
-6. Data types – Check whether columns have the correct data types.
+I check data quality by identifying missing values, checking duplicate records, validating data types, checking unusual values and verifying consistent formats.
+
+In Python Pandas, I use functions like isnull().sum(), duplicated().sum(), info() and describe() to inspect the dataset.
+
+In my Medical Appointment No-Show project, I used Excel and Python to check and validate the dataset before analysis."
+
 Python example:
-# Dataset dimensionsprint(df.shape)# Column informationprint(df.info())# Missing valuesprint(df.isnull().sum())# Duplicate recordsprint(df.duplicated().sum())# Statistical summaryprint(df.describe())# Unique categoriesprint(df["gender"].unique())
+Check dataset structure
+print(df.shape)
+Check data types
+print(df.info())
+Check missing values
+print(df.isnull().sum())
+Check duplicates
+print(df.duplicated().sum())
+Statistical summary
+print(df.describe())
+
+------------------------ E    N     D -------------------------------------------
 
 
